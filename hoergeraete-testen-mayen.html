@@ -86,6 +86,41 @@
   .faq-wrap .faq-a { margin: .75rem 0 0; color: #555; line-height: 1.7; font-size: .95rem; }
   .claim-body .cta-note { color: rgba(255,255,255,.85); }
   .claim-body .cta-note a { color: #fff; }
+
+  /* Hero with portrait + trust features */
+  .test-hero { text-align: left; }
+  .test-hero-inner { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; }
+  .test-hero-media img { width: 300px; height: 360px; object-fit: cover; object-position: center 22%; border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,.4); }
+  .test-hero-cap { margin: .75rem 0 0; font-size: .85rem; color: rgba(255,255,255,.7); text-align: center; }
+  .test-hero-body h1 { text-align: left; }
+  .test-hero-body .lead { text-align: left; margin: 0 0 1.25rem; }
+  .trust-features { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0 0; padding: 0; }
+  .trust-features li { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 100px; padding: 9px 18px; font-size: .95rem; font-weight: 600; color: #fff; }
+  .trust-features .tf-ico { font-size: 1.15rem; line-height: 1; }
+  @media (max-width: 820px){
+    .test-hero-inner { grid-template-columns: 1fr; gap: 28px; justify-items: center; }
+    .test-hero-media img { width: 220px; height: 250px; }
+    .test-hero-body h1, .test-hero-body .lead { text-align: center; }
+    .trust-features { justify-content: center; }
+  }
+
+  /* Countdown */
+  .countdown-wrap { margin-top: 1.9rem; }
+  .countdown-label { font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--gold, #c9a86a); font-weight: 700; margin: 0 0 .6rem; }
+  .countdown { display: flex; gap: .7rem; flex-wrap: wrap; }
+  .cd-unit { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: .7rem 1rem; min-width: 68px; text-align: center; }
+  .cd-num { display: block; font-size: 1.9rem; font-weight: 700; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+  .cd-lbl { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: rgba(255,255,255,.65); margin-top: .4rem; }
+  @media (max-width: 820px){ .countdown { justify-content: center; } }
+
+  /* Expired state — hide the whole offer, show notice */
+  #expired { display: none; text-align: center; }
+  #expired .expired-card { max-width: 580px; margin: 0 auto; background: var(--color-surface, #fff); border: 1.5px solid var(--color-border, #e8e8e8); border-radius: 16px; padding: 2.75rem 2.5rem; }
+  #expired .expired-badge { display: inline-block; background: #6b7280; color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 4px 14px; border-radius: 100px; margin-bottom: 1.25rem; }
+  #expired h1 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0 0 .75rem; }
+  #expired p { color: #555; line-height: 1.75; margin: 0 auto 1.5rem; max-width: 460px; }
+  .offer-expired main > section:not(#expired) { display: none !important; }
+  .offer-expired #expired { display: block; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"WebPage","@id":"https://www.eifelohr.de/hoergeraete-testen-mayen#webpage","url":"https://www.eifelohr.de/hoergeraete-testen-mayen","name":"Hörgeräte testen in Mayen & Eifel — 50 Testhörer gesucht","inLanguage":"de-DE","datePublished":"2026-12-03","dateModified":"2026-12-03","description":"Neue Hörgeräte kostenlos und unverbindlich testen beim Eifelohr in Mayen. Als regionaler Hörakustik-Meisterbetrieb suchen wir 50 Testhörer aus Mayen und der Eifel.","isPartOf":{"@type":"WebSite","name":"Eifelohr","url":"https://www.eifelohr.de/"}},
@@ -103,6 +138,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://www.eifelohr.de/"},{"@type":"ListItem","position":2,"name":"Hörgeräte","item":"https://www.eifelohr.de/hoergeraete"},{"@type":"ListItem","position":3,"name":"Hörgeräte testen in Mayen & Eifel","item":"https://www.eifelohr.de/hoergeraete-testen-mayen"}]}</script>
 </head>
 <body>
+<script>if(Date.now() >= new Date('2027-01-15T10:00:00+01:00').getTime()){document.documentElement.classList.add('offer-expired');}</script>
 
 <header class="site-header">
   <div class="container header-inner">
@@ -138,11 +174,49 @@
 
 <main>
 
-  <section class="page-hero reveal">
+  <!-- ABGELAUFEN (wird nach Ablauf des Timers angezeigt) -->
+  <section id="expired" class="section">
     <div class="container">
-      <div class="test-badge">Nur 50 Plätze · Mayen &amp; Eifel</div>
-      <h1>Hörgeräte testen: 50 Testhörer in Mayen und der Eifel gesucht</h1>
-      <p class="lead">Als regionaler Hörakustik-Meisterbetrieb geben wir 50 Menschen aus Mayen und der Eifel die Möglichkeit, die neueste Hörgeräte-Generation <strong>kostenlos und unverbindlich</strong> im eigenen Alltag zu testen — mit persönlicher Anpassung direkt vor Ort.</p>
+      <div class="expired-card">
+        <div class="expired-badge">Aktion abgelaufen</div>
+        <h1>Die Testhörer-Aktion ist beendet</h1>
+        <p>Die Anmeldefrist für unsere Testhörer-Aktion ist am 15. Januar 2027 abgelaufen. Alle 50 Testplätze sind vergeben.</p>
+        <p>Sie möchten trotzdem Hörgeräte kostenlos und unverbindlich testen? Melden Sie sich gerne — wir finden einen Weg.</p>
+        <div class="cta-row" style="margin-top:0">
+          <a href="tel:+4926512822" class="btn btn-primary btn-lg">Jetzt anrufen: 02651 2822</a>
+          <a href="/" class="btn btn-outline">Zur Startseite</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-hero reveal test-hero">
+    <div class="container">
+      <div class="test-hero-inner">
+        <div class="test-hero-media">
+          <img src="images/team-johannes.jpg" alt="Johannes Penzel – Inhaber &amp; Hörakustiker-Meister beim Eifelohr in Mayen" width="300" height="360" fetchpriority="high">
+          <p class="test-hero-cap">Johannes Penzel · Inhaber &amp; Hörakustiker-Meister</p>
+        </div>
+        <div class="test-hero-body">
+          <div class="test-badge">Nur 50 Plätze · Mayen &amp; Eifel</div>
+          <h1>Hörgeräte testen: 50 Testhörer in Mayen und der Eifel gesucht</h1>
+          <p class="lead">Als regionaler Hörakustik-Meisterbetrieb geben wir 50 Menschen aus Mayen und der Eifel die Möglichkeit, die neueste Hörgeräte-Generation <strong>kostenlos und unverbindlich</strong> im eigenen Alltag zu testen — mit persönlicher Anpassung direkt vor Ort.</p>
+          <ul class="trust-features">
+            <li><span class="tf-ico">🎯</span> Eigene Eifel-Target Anpassung</li>
+            <li><span class="tf-ico">👂</span> Im-Ohr-Spezialisten</li>
+            <li><span class="tf-ico">🏠</span> Hausbesuche</li>
+          </ul>
+          <div class="countdown-wrap">
+            <p class="countdown-label">Anmeldung noch möglich bis 15.01.2027, 10:00 Uhr</p>
+            <div class="countdown" id="countdown" role="timer" aria-live="off">
+              <div class="cd-unit"><span class="cd-num" id="cd-days">–</span><span class="cd-lbl">Tage</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cd-hours">–</span><span class="cd-lbl">Std.</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cd-mins">–</span><span class="cd-lbl">Min.</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cd-secs">–</span><span class="cd-lbl">Sek.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -302,6 +376,36 @@ Am Brückentor 15
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
   document.querySelector('.nav-toggle')?.addEventListener('click', function(){ const o=document.body.classList.toggle('nav-open'); this.setAttribute('aria-expanded', o?'true':'false'); });
+
+  // Testhörer-Countdown bis 15.01.2027 10:00 Uhr (CET). Danach Seite ausblenden, "Abgelaufen" zeigen.
+  (function(){
+    var target = new Date('2027-01-15T10:00:00+01:00').getTime();
+    var elD = document.getElementById('cd-days'),
+        elH = document.getElementById('cd-hours'),
+        elM = document.getElementById('cd-mins'),
+        elS = document.getElementById('cd-secs');
+    if (!elD) return;
+    var timer;
+    function pad(n){ return (n < 10 ? '0' : '') + n; }
+    function tick(){
+      var diff = target - Date.now();
+      if (diff <= 0){
+        document.documentElement.classList.add('offer-expired');
+        if (timer) clearInterval(timer);
+        return;
+      }
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor((diff % 86400000) / 3600000);
+      var m = Math.floor((diff % 3600000) / 60000);
+      var s = Math.floor((diff % 60000) / 1000);
+      elD.textContent = d;
+      elH.textContent = pad(h);
+      elM.textContent = pad(m);
+      elS.textContent = pad(s);
+    }
+    tick();
+    timer = setInterval(tick, 1000);
+  })();
 </script>
 <script src="effects.js" defer></script>
 <script src="cookie-banner.js" defer></script>
