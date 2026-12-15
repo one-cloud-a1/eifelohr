@@ -229,8 +229,6 @@
             </label>
           </div>
 
-          <!-- Versteckte Felder: UTM + Variante + Event-ID + Webhook-Key -->
-          <input type="hidden" name="event_id" value="">
           <input type="hidden" name="variante" value="">
           <input type="hidden" name="utm_source" value="">
           <input type="hidden" name="utm_medium" value="">
@@ -238,7 +236,6 @@
           <input type="hidden" name="utm_content" value="">
           <input type="hidden" name="utm_term" value="">
           <input type="hidden" name="seite" value="">
-          <input type="hidden" name="key" value="">
 
           <button type="submit" class="btn btn-primary btn-lg ml-submit">Bewerbung absenden →</button>
           <p class="ml-form-status" role="status" aria-live="polite"></p>
@@ -285,10 +282,7 @@ document.querySelector('.nav-toggle')?.addEventListener('click', function(){ var
 
 /* ===== Bewerbungsformular ===== */
 (function () {
-  /* === KONFIGURATION — bitte vor dem Livegang eintragen === */
-  var WEBHOOK_URL = 'PLATZHALTER_APPS_SCRIPT_WEBHOOK_URL';   // Google-Apps-Script Web-App-URL (…/exec)
-  var WEBHOOK_KEY = 'PLATZHALTER_WEBHOOK_KEY';               // zeichengenau identisch zum Key im Apps Script
-  /* ======================================================= */
+  var WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzJc3n92QWg3o3QGzaHH_hGYfe0uRZ-nhJvVwxWsU-sBdp79AFtCMXWdQXas9UEnxOblg/exec';
 
   var form = document.getElementById('ml-form');
   if (!form) return;
@@ -296,29 +290,16 @@ document.querySelector('.nav-toggle')?.addEventListener('click', function(){ var
   var submitBtn = form.querySelector('.ml-submit');
   var params = new URLSearchParams(location.search);
 
-  function uuid() {
-    try { if (crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-      var r = Math.random() * 16 | 0, val = c === 'x' ? r : (r & 0x3 | 0x8);
-      return val.toString(16);
-    });
-  }
-
-  // versteckte Felder füllen
   form.elements['variante'].value = window.__mlVariant || 'a';
   form.elements['seite'].value = location.href;
-  form.elements['key'].value = WEBHOOK_KEY;
   ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function (k) {
     if (form.elements[k]) form.elements[k].value = params.get(k) || '';
   });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (form._gotcha && form._gotcha.value) return;               // Honeypot
+    if (form._gotcha && form._gotcha.value) return;
     if (!form.checkValidity()) { form.reportValidity(); return; }
-
-    var eid = uuid();
-    form.elements['event_id'].value = eid;
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Wird gesendet …';
@@ -327,8 +308,7 @@ document.querySelector('.nav-toggle')?.addEventListener('click', function(){ var
 
     fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
       .then(function () {
-        try { localStorage.setItem('ml_eid', eid); } catch (e) {}
-        location.href = '/jobs/meister/danke?eid=' + encodeURIComponent(eid);
+        location.href = '/jobs/meister/danke';
       })
       .catch(function () {
         submitBtn.disabled = false;
@@ -336,25 +316,6 @@ document.querySelector('.nav-toggle')?.addEventListener('click', function(){ var
         status.className = 'ml-form-status is-err';
         status.innerHTML = 'Leider ist etwas schiefgelaufen. Bitte ruf uns direkt an: <a href="tel:+4926512822">02651 2822</a>.';
       });
-  });
-})();
-
-/* ===== Meta Pixel — erst nach Cookie-Consent (DSGVO) ===== */
-(function () {
-  var META_PIXEL_ID = 'PLATZHALTER_META_PIXEL_ID';   // Meta-Pixel-ID eintragen
-  function consented() { try { return localStorage.getItem('hs_cookie_consent') === 'accepted'; } catch (e) { return false; } }
-  function loadPixel() {
-    if (window.__mlPixelLoaded || !/^\d+$/.test(META_PIXEL_ID)) return;
-    window.__mlPixelLoaded = true;
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    window.fbq('init', META_PIXEL_ID);
-    window.fbq('track', 'PageView');
-  }
-  if (consented()) loadPixel();
-  // Falls der/die Besucher:in erst jetzt im Cookie-Banner zustimmt:
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    if (t && (t.id === 'cookie-accept')) { setTimeout(loadPixel, 300); }
   });
 })();
 </script>

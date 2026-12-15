@@ -56,30 +56,6 @@
   </div>
 </footer>
 
-<script>
-/* ===== Meta Pixel: SubmitApplication (nur mit Consent, dedupliziert über event_id) ===== */
-(function () {
-  var META_PIXEL_ID = 'PLATZHALTER_META_PIXEL_ID';   // identisch zur ID auf der Bewerbungsseite
-  function consented() { try { return localStorage.getItem('hs_cookie_consent') === 'accepted'; } catch (e) { return false; } }
-
-  var eid = new URLSearchParams(location.search).get('eid');
-  if (!eid) { try { eid = localStorage.getItem('ml_eid') || ''; } catch (e) {} }
-
-  function fireConversion() {
-    if (window.__dkFired || !/^\d+$/.test(META_PIXEL_ID)) return;
-    window.__dkFired = true;
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    window.fbq('init', META_PIXEL_ID);
-    window.fbq('track', 'PageView');
-    window.fbq('track', 'SubmitApplication', {}, eid ? { eventID: eid } : {});
-  }
-
-  if (consented()) fireConversion();
-  document.addEventListener('click', function (e) {
-    if (e.target && e.target.id === 'cookie-accept') { setTimeout(fireConversion, 300); }
-  });
-})();
-</script>
 <script src="/cookie-banner.js" defer></script>
 </body>
 </html>
