@@ -118,6 +118,46 @@
   .ml-footer a{ color:#fff; text-decoration:underline; }
   .ml-footer .ml-foot-legal{ margin:.6rem 0 0; font-size:.82rem; color:rgba(255,255,255,.55); }
 
+  /* Abschnitts-Überschriften */
+  .ml-h2{ font-size:clamp(1.5rem,4.5vw,2.15rem); line-height:1.14; letter-spacing:-.015em; text-align:center; margin:0 0 .4em; }
+  .ml-lead{ max-width:660px; margin:0 auto 2.2rem; text-align:center; color:var(--muted,#5A6470); font-size:1.06rem; line-height:1.7; }
+  .ml-hero-lead{ font-size:1.08rem; color:var(--muted,#5A6470); line-height:1.65; max-width:620px; margin:0 auto 1.5em; }
+
+  /* Quick-Facts-Leiste */
+  .ml-quickfacts{ display:grid; grid-template-columns:repeat(4,1fr); max-width:900px; margin:2.2rem auto 0; background:#fff; border:1.5px solid var(--border,#E2E4E7); border-radius:14px; overflow:hidden; box-shadow:var(--shadow,0 8px 32px rgba(15,31,46,.08)); }
+  .ml-qf{ padding:18px 14px; border-right:1px solid var(--border,#E2E4E7); }
+  .ml-qf:last-child{ border-right:none; }
+  .ml-qf-label{ font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold,#E2001A); font-weight:700; margin:0 0 .4rem; }
+  .ml-qf-val{ font-size:.95rem; font-weight:600; color:var(--navy,#0F1F2E); line-height:1.35; margin:0; }
+
+  /* „Warum anders" — Icon-Karten */
+  .ml-why{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; max-width:980px; margin:0 auto; }
+  .ml-why-card{ background:#fff; border:1.5px solid var(--border,#E2E4E7); border-radius:14px; padding:26px 22px; text-align:left; }
+  .ml-why-ico{ width:52px; height:52px; border-radius:12px; background:rgba(226,0,26,.08); display:flex; align-items:center; justify-content:center; font-size:1.55rem; margin-bottom:16px; }
+  .ml-why-card h3{ font-size:1.12rem; margin:0 0 .4em; color:var(--navy,#0F1F2E); }
+  .ml-why-card p{ color:var(--muted,#5A6470); font-size:.97rem; line-height:1.6; margin:0; }
+
+  /* Aufgaben-Karten */
+  .ml-tasks{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; max-width:900px; margin:0 auto; }
+  .ml-task{ background:#fff; border:1.5px solid var(--border,#E2E4E7); border-radius:14px; padding:22px 20px; display:flex; gap:14px; align-items:flex-start; }
+  .ml-task-num{ flex-shrink:0; width:30px; height:30px; border-radius:50%; background:var(--navy,#0F1F2E); color:#fff; font-size:.9rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .ml-task h3{ font-size:1.02rem; margin:0 0 .3em; color:var(--navy,#0F1F2E); }
+  .ml-task p{ color:var(--muted,#5A6470); font-size:.93rem; line-height:1.55; margin:0; }
+
+  /* Profil-Liste */
+  .ml-profile{ max-width:680px; margin:0 auto; list-style:none; padding:0; display:grid; gap:12px; }
+  .ml-profile li{ display:flex; gap:12px; align-items:flex-start; background:#fff; border:1.5px solid var(--border,#E2E4E7); border-radius:12px; padding:15px 18px; font-size:1rem; color:var(--navy,#0F1F2E); line-height:1.5; }
+  .ml-profile li::before{ content:"✓"; color:var(--gold,#E2001A); font-weight:800; flex-shrink:0; }
+
+  @media (max-width:760px){
+    .ml-why{ grid-template-columns:1fr; }
+  }
+  @media (max-width:620px){
+    .ml-tasks{ grid-template-columns:1fr; }
+    .ml-quickfacts{ grid-template-columns:repeat(2,1fr); }
+    .ml-qf:nth-child(2n){ border-right:none; }
+    .ml-qf:nth-child(1), .ml-qf:nth-child(2){ border-bottom:1px solid var(--border,#E2E4E7); }
+  }
   @media (max-width:560px){
     .ml-facts{ grid-template-columns:repeat(2,1fr); }
   }
@@ -136,36 +176,93 @@
 
   <!-- HERO -->
   <section class="ml-hero reveal">
-    <div class="container" style="max-width:860px;text-align:center">
+    <div class="container" style="max-width:900px;text-align:center">
       <p class="ml-eyebrow">Karriere · Mayen · Landkreis Mayen-Koblenz</p>
       <h1 id="ml-headline">Anpassen statt Abverkaufen.</h1>
       <p class="ml-sub">Hörakustik-Meister (m/w/d) · Mayen</p>
+      <p class="ml-hero-lead">Effektive Anpassungen mit einem klaren Ziel: das bestmögliche Sprachverstehen. Du arbeitest eigenverantwortlich auf Meisterniveau — mit moderner Technik und echtem Rückhalt im Team.</p>
       <a href="#bewerbung" class="btn btn-primary btn-lg">In 60 Sekunden bewerben</a>
       <p class="ml-subtle">Wir melden uns schnellstmöglich bei dir</p>
-    </div>
-  </section>
 
-  <!-- FAKTEN -->
-  <section class="section reveal" style="padding-top:8px">
-    <div class="container">
-      <div class="ml-facts">
-        <div class="ml-fact"><span class="ml-ico">🕘</span><strong>Geregelte Öffnungszeiten</strong></div>
-        <div class="ml-fact"><span class="ml-ico">🗓️</span><strong>Samstag frei</strong></div>
-        <div class="ml-fact"><span class="ml-ico">🏖️</span><strong>30 Tage Urlaub</strong></div>
-        <div class="ml-fact"><span class="ml-ico">🎧</span><strong>Alle Hauptmarken</strong></div>
-        <div class="ml-fact"><span class="ml-ico">✨</span><strong>Nur die neuesten Hörgerätemodelle</strong></div>
+      <div class="ml-quickfacts">
+        <div class="ml-qf"><p class="ml-qf-label">Arbeitszeit</p><p class="ml-qf-val">Geregelt, Mo–Fr · Voll- oder Teilzeit</p></div>
+        <div class="ml-qf"><p class="ml-qf-label">Arbeitsort</p><p class="ml-qf-val">Mayen · ein Standort, kurze Wege</p></div>
+        <div class="ml-qf"><p class="ml-qf-label">Bewerbung</p><p class="ml-qf-val">In 60 Sek. · wir melden uns schnell</p></div>
+        <div class="ml-qf"><p class="ml-qf-label">Einstieg</p><p class="ml-qf-val">Sobald es für dich passt</p></div>
       </div>
     </div>
   </section>
 
-  <!-- KURZTEXT -->
-  <section class="section section-soft reveal">
-    <div class="container ml-text">
-      <p>Wir bieten effektive Anpassungen, mit dem Ziel, das bestmögliche Sprachverstehen zu erreichen. Du arbeitest eigenverantwortlich auf Meisterniveau, mit moderner Technik und echtem Rückhalt im Team.</p>
+  <!-- WARUM ANDERS -->
+  <section class="section reveal">
+    <div class="container">
+      <p class="ml-eyebrow" style="text-align:center">Was Arbeiten beim Eifelohr anders macht</p>
+      <h2 class="ml-h2">Hörakustik, für die du ausgebildet bist.</h2>
+      <p class="ml-lead">Nicht abfertigen, sondern anpassen — mit Zeit, moderner Technik und echtem Rückhalt, damit deine Arbeit beim Menschen wirklich ankommt.</p>
+      <div class="ml-why">
+        <div class="ml-why-card">
+          <div class="ml-why-ico" aria-hidden="true">🕘</div>
+          <h3>Zeit für echte Anpassung</h3>
+          <p>Jede Anpassung bekommt die Zeit, die sie braucht — mit dem Ziel des bestmöglichen Sprachverstehens, statt nur Geräte abzugeben.</p>
+        </div>
+        <div class="ml-why-card">
+          <div class="ml-why-ico" aria-hidden="true">🎧</div>
+          <h3>Fachlich entscheiden</h3>
+          <p>Markenunabhängig, mit allen Hauptmarken und nur den neuesten Modellen. Du empfiehlst, was zum Menschen passt.</p>
+        </div>
+        <div class="ml-why-card">
+          <div class="ml-why-ico" aria-hidden="true">🤝</div>
+          <h3>Rückhalt statt Personalnummer</h3>
+          <p>Kleines, inhabergeführtes Team in Mayen: kurze Wege, echte Wertschätzung und Entscheidungen auf Augenhöhe.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- FOTO TEAM/LADEN -->
+  <!-- DAS BEKOMMST DU -->
+  <section class="section section-soft reveal">
+    <div class="container">
+      <h2 class="ml-h2">Das bekommst du</h2>
+      <p class="ml-lead">Verlässliche Rahmenbedingungen, die dir den Rücken freihalten.</p>
+      <div class="ml-facts">
+        <div class="ml-fact"><span class="ml-ico" aria-hidden="true">🕘</span><strong>Geregelte Öffnungszeiten</strong></div>
+        <div class="ml-fact"><span class="ml-ico" aria-hidden="true">🗓️</span><strong>Samstag frei</strong></div>
+        <div class="ml-fact"><span class="ml-ico" aria-hidden="true">🏖️</span><strong>30 Tage Urlaub</strong></div>
+        <div class="ml-fact"><span class="ml-ico" aria-hidden="true">🎧</span><strong>Alle Hauptmarken</strong></div>
+        <div class="ml-fact"><span class="ml-ico" aria-hidden="true">✨</span><strong>Nur die neuesten Hörgerätemodelle</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAS ERWARTET DICH -->
+  <section class="section reveal">
+    <div class="container">
+      <p class="ml-eyebrow" style="text-align:center">Deine Aufgaben</p>
+      <h2 class="ml-h2">Echte Hörlösungen statt Geräteabgabe.</h2>
+      <div class="ml-tasks">
+        <div class="ml-task"><span class="ml-task-num">1</span><div><h3>Anpassen &amp; nachjustieren</h3><p>Hörtests, Hörgeräte-Anpassungen und Folgetermine — selbstständig, bis das Hören im Alltag wirklich besser wird.</p></div></div>
+        <div class="ml-task"><span class="ml-task-num">2</span><div><h3>Beraten auf Augenhöhe</h3><p>Zuhören, verständlich erklären, in Ruhe ausprobieren lassen — mit dem Ziel des bestmöglichen Sprachverstehens.</p></div></div>
+        <div class="ml-task"><span class="ml-task-num">3</span><div><h3>Ohrabformungen &amp; Service</h3><p>Otoplastiken für Gehörschutz und Custom In-Ears, dazu Reparaturen, Wartung und Reinigung.</p></div></div>
+        <div class="ml-task"><span class="ml-task-num">4</span><div><h3>Qualität mitverantworten</h3><p>Fachliche Mitverantwortung für die Anpassqualität und die Weiterentwicklung des Fachgeschäfts.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAS BRINGST DU MIT -->
+  <section class="section section-soft reveal">
+    <div class="container">
+      <p class="ml-eyebrow" style="text-align:center">Dein Profil</p>
+      <h2 class="ml-h2">Handwerk am Menschen — das ist dein Anspruch.</h2>
+      <ul class="ml-profile">
+        <li>Meisterbrief im Hörakustiker-Handwerk — abgeschlossen oder in Vorbereitung.</li>
+        <li>Sicher in Audiometrie, Hörsystem-Anpassung, Otoplastik und Gehörschutz.</li>
+        <li>Freude am Umgang mit Menschen, Geduld und Empathie.</li>
+        <li>Zuverlässig, eigenverantwortlich — und Lust, fachlich zu entscheiden statt nach Schema F.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOTO -->
   <section class="section reveal" style="padding-top:0">
     <div class="container">
       <figure class="ml-shot">
